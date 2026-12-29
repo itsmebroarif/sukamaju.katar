@@ -1,71 +1,43 @@
 <template>
-  <nav class="navbar" :class="{ scrolled: isScrolled, open: menuOpen }">
-    <div class="container navbar-inner">
-      <router-link to="/" class="navbar-brand" @click="menuOpen = false">
-        <img src="/logo.png" :alt="t('nav.brandTag')" class="brand-logo" />
-        <div class="brand-text">
-          <span class="brand-name">{{ t('nav.brandName') }}</span>
-          <span class="brand-tag">{{ t('nav.brandTag') }}</span>
-        </div>
+  <header class="topbar" :class="{ scrolled: isScrolled }">
+    <div class="scroll-progress" aria-hidden="true">
+      <span :style="{ transform: `scaleX(${progress})` }"></span>
+    </div>
+    <div class="container topbar-inner">
+      <router-link to="/" class="brand" aria-label="Sukamaju Hub — Beranda">
+        <span class="brand-mark">SM</span>
+        <span class="brand-text">
+          Sukamaju
+          <small>{{ t('nav.brandTag') }}</small>
+        </span>
       </router-link>
 
-      <div class="navbar-backdrop" :class="{ open: menuOpen }" @click="menuOpen = false"></div>
-      <div class="navbar-links" :class="{ open: menuOpen }">
-        <router-link to="/" class="nav-link" @click="menuOpen = false"
-          >{{ t('nav.home') }}</router-link
-        >
-        <router-link to="/tentang" class="nav-link" @click="menuOpen = false"
-          >{{ t('nav.about') }}</router-link
-        >
-        <router-link to="/kegiatan" class="nav-link" @click="menuOpen = false"
-          >{{ t('nav.activities') }}</router-link
-        >
-        <router-link to="/galeri" class="nav-link" @click="menuOpen = false"
-          >{{ t('nav.gallery') }}</router-link
-        >
-        <router-link to="/divisi" class="nav-link" @click="menuOpen = false"
-          >{{ t('nav.divisions') }}</router-link
-        >
-        <router-link to="/kontak" class="nav-link" @click="menuOpen = false"
-          >{{ t('nav.contact') }}</router-link
-        >
-        <router-link
-          to="/daftar"
-          class="btn btn-primary btn-nav"
-          @click="menuOpen = false"
-          >{{ t('nav.join') }}</router-link
-        >
-      </div>
+      <nav class="nav-desktop" aria-label="Navigasi utama">
+        <router-link to="/" class="nav-link">{{ t('nav.home') }}</router-link>
+        <router-link to="/tentang" class="nav-link">{{ t('nav.about') }}</router-link>
+        <router-link to="/kegiatan" class="nav-link">{{ t('nav.activities') }}</router-link>
+        <router-link to="/galeri" class="nav-link">{{ t('nav.gallery') }}</router-link>
+        <router-link to="/divisi" class="nav-link">{{ t('nav.divisions') }}</router-link>
+        <router-link to="/kontak" class="nav-link">{{ t('nav.contact') }}</router-link>
+      </nav>
 
-      <div class="navbar-actions">
-        <button class="lang-toggle" @click="toggleLang" :title="currentLocale === 'id' ? 'Switch to English' : 'Ganti ke Bahasa Indonesia'">
+      <div class="topbar-actions">
+        <button
+          class="icon-btn lang-btn"
+          type="button"
+          :title="currentLocale === 'id' ? 'Switch to English' : 'Ganti ke Bahasa Indonesia'"
+          @click="toggleLang"
+        >
           {{ currentLocale === 'id' ? 'EN' : 'ID' }}
         </button>
         <button
-          class="theme-toggle"
+          class="icon-btn"
+          type="button"
+          :title="theme === 'dark' ? 'Mode Terang' : 'Mode Gelap'"
+          :aria-label="theme === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'"
           @click="$emit('toggle-theme')"
-          :title="theme === 'light' ? 'Mode Gelap' : 'Mode Terang'"
         >
-          <svg
-            v-if="theme === 'light'"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-          </svg>
-          <svg
-            v-else
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
+          <svg v-if="theme === 'dark'" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="5" />
             <line x1="12" y1="1" x2="12" y2="3" />
             <line x1="12" y1="21" x2="12" y2="23" />
@@ -76,308 +48,307 @@
             <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
           </svg>
+          <svg v-else width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
         </button>
+        <router-link to="/daftar" class="btn btn-primary btn-sm topbar-cta">
+          {{ t('nav.join') }}
+          <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </router-link>
         <button
-          class="hamburger"
-          :class="{ open: menuOpen }"
-          @click="menuOpen = !menuOpen"
+          class="menu-btn"
+          type="button"
+          :class="{ open: sidebarOpen }"
+          :aria-expanded="sidebarOpen"
+          aria-label="Buka menu navigasi"
+          @click="$emit('open-sidebar')"
         >
-          <span></span><span></span><span></span>
+          <span></span>
+          <span></span>
         </button>
       </div>
     </div>
-  </nav>
+  </header>
 </template>
 
 <script setup>
 import { ref, watch, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+const props = defineProps({
+  theme: { type: String, default: 'dark' },
+  sidebarOpen: { type: Boolean, default: false }
+})
+defineEmits(['toggle-theme', 'open-sidebar'])
+
 const { t, locale } = useI18n()
-
 const currentLocale = ref(locale.value)
-const toggleLang = () => {
-  currentLocale.value = currentLocale.value === 'id' ? 'en' : 'id'
-  locale.value = currentLocale.value
-}
+watch(locale, (v) => (currentLocale.value = v))
 
-defineProps({ theme: String })
-defineEmits(['toggle-theme'])
+function toggleLang() {
+  const next = locale.value === 'id' ? 'en' : 'id'
+  locale.value = next
+  localStorage.setItem('locale', next)
+}
 
 const isScrolled = ref(false)
-const menuOpen = ref(false)
+const progress = ref(0)
 
-const handleScroll = () => {
-  isScrolled.value = window.scrollY > 20
+function handleScroll() {
+  const y = window.scrollY || 0
+  isScrolled.value = y > 16
+  const doc = document.documentElement
+  const max = doc.scrollHeight - window.innerHeight
+  progress.value = max > 0 ? Math.min(1, y / max) : 0
 }
 
-watch(menuOpen, (val) => {
-  document.body.style.overflow = val ? 'hidden' : ''
-})
-
 onMounted(() => {
-  window.addEventListener('scroll', handleScroll)
+  window.addEventListener('scroll', handleScroll, { passive: true })
+  window.addEventListener('resize', handleScroll)
   handleScroll()
 })
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll)
-  document.body.style.overflow = ''
+  window.removeEventListener('resize', handleScroll)
 })
 </script>
 
 <style scoped>
-.navbar {
+.topbar {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   height: var(--navbar-height);
   z-index: 1000;
-  transition: var(--transition);
-  background: transparent;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid transparent;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.navbar.scrolled {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  box-shadow: 0 1px 0 var(--border-light);
+.topbar.scrolled {
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  border-bottom-color: var(--border);
+  box-shadow: var(--shadow-1);
 }
 
-[data-theme="dark"] .navbar.scrolled {
-  background: rgba(15, 23, 42, 0.92);
-  box-shadow: 0 1px 0 var(--border);
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  pointer-events: none;
+  overflow: hidden;
 }
 
-.navbar-inner {
+.scroll-progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+
+[data-theme='light'] .scroll-progress span {
+  background: var(--red);
+}
+
+.topbar-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
   height: 100%;
 }
 
-.navbar-brand {
-  display: flex;
+.brand {
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 0.55rem;
+  min-width: 0;
   flex-shrink: 0;
 }
 
-.brand-logo {
-  width: 38px;
-  height: 38px;
-  object-fit: contain;
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  padding: 0.3rem 0.46rem;
+  background: var(--accent);
+  color: var(--accent-fg);
   border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  transform: rotate(-4deg);
+}
+
+[data-theme='light'] .brand-mark {
+  background: var(--ink);
+  color: var(--acid);
 }
 
 .brand-text {
   display: flex;
   flex-direction: column;
-  line-height: 1.2;
-}
-
-.brand-name {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 1.05rem;
-  color: var(--text-primary);
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: var(--text);
   white-space: nowrap;
 }
 
-.brand-tag {
-  font-size: 0.65rem;
-  color: var(--text-muted);
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+.brand-text em {
+  font-style: normal;
+  color: var(--accent);
+  margin-left: 1px;
 }
 
-.navbar-links {
-  display: flex;
+[data-theme='light'] .brand-text em {
+  color: var(--red);
+}
+
+.brand-text small {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--text-3);
+  text-transform: uppercase;
+  margin-top: 0.18rem;
+}
+
+.nav-desktop {
+  display: none;
   align-items: center;
   gap: 2px;
 }
 
 .nav-link {
-  padding: 7px 14px;
+  padding: 0.45rem 0.72rem;
   border-radius: var(--radius-sm);
-  font-size: 0.875rem;
+  font-size: 0.84rem;
   font-weight: 500;
-  color: var(--text-secondary);
+  color: var(--text-2);
   transition: var(--transition-fast);
 }
 
 .nav-link:hover {
-  color: var(--text-primary);
-  background: var(--border-light);
+  color: var(--text);
+  background: var(--surface-2);
 }
 
 .nav-link.router-link-exact-active {
-  color: var(--primary);
-  background: rgba(220, 38, 38, 0.06);
+  color: var(--text);
+  background: var(--surface-2);
   font-weight: 600;
 }
 
-.btn-nav {
-  padding: 9px 20px;
-  font-size: 0.85rem;
-  margin-left: 8px;
-  border-radius: var(--radius-sm);
-}
-
-.navbar-actions {
+.topbar-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 0.35rem;
+  flex-shrink: 0;
 }
 
-.navbar-backdrop {
-  display: none;
-}
-
-.theme-toggle {
+.icon-btn {
   width: 36px;
   height: 36px;
-  border-radius: var(--radius-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-btn);
+  color: var(--text-2);
   background: transparent;
-  color: var(--text-secondary);
+  border: 1px solid transparent;
   transition: var(--transition-fast);
 }
 
-.theme-toggle:hover {
-  color: var(--text-primary);
-  background: var(--border-light);
+.icon-btn:hover {
+  color: var(--text);
+  background: var(--surface-2);
+  border-color: var(--border);
 }
 
-.lang-toggle {
-  width: auto;
-  padding: 0 12px;
-  height: 36px;
-  border-radius: var(--radius-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  color: var(--text-secondary);
-  transition: var(--transition-fast);
-  font-size: 0.8rem;
-  font-weight: 600;
+.lang-btn {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
   letter-spacing: 0.02em;
 }
 
-.lang-toggle:hover {
-  color: var(--text-primary);
-  background: var(--border-light);
+.topbar-cta {
+  display: none;
 }
 
-.hamburger {
-  display: none;
+.menu-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
   gap: 5px;
-  width: 36px;
-  height: 36px;
-  background: none;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
 }
 
-.hamburger span {
+.menu-btn span {
   display: block;
-  width: 20px;
+  width: 17px;
   height: 2px;
-  background: var(--text-primary);
+  background: var(--text);
   border-radius: 2px;
   transition: var(--transition-fast);
-  margin: 0 auto;
 }
 
-.hamburger.open span:nth-child(1) {
-  transform: rotate(45deg) translate(5px, 5px);
+.menu-btn:hover {
+  border-color: var(--border-strong);
 }
 
-.hamburger.open span:nth-child(2) {
-  opacity: 0;
+.menu-btn.open span:first-child {
+  transform: translateY(3.5px) rotate(45deg);
 }
 
-.hamburger.open span:nth-child(3) {
-  transform: rotate(-45deg) translate(5px, -5px);
+.menu-btn.open span:last-child {
+  transform: translateY(-3.5px) rotate(-45deg);
 }
 
-@media (max-width: 900px) {
-  .navbar-backdrop {
+@media (min-width: 480px) {
+  .brand-text small {
     display: block;
-    position: fixed;
-    top: var(--navbar-height);
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.4);
-    opacity: 0;
-    visibility: hidden;
-    transition: var(--transition);
-    z-index: 998;
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
   }
-
-  .navbar-backdrop.open {
-    opacity: 1;
-    visibility: visible;
+  .topbar-cta {
+    display: inline-flex;
+    margin-left: 0.25rem;
   }
+}
 
-  .hamburger {
+@media (min-width: 960px) {
+  .nav-desktop {
     display: flex;
   }
-
-  .navbar-links {
-    position: fixed;
-    top: var(--navbar-height);
-    left: 0;
-    right: 0;
-    bottom: 0;
-    flex-direction: column;
-    background: var(--bg-main);
-    padding: 20px;
-    gap: 4px;
-    transform: translateX(100%);
-    transition: var(--transition);
-    z-index: 999;
-    align-items: stretch;
-    overflow-y: auto;
+  .menu-btn {
+    display: none;
   }
-
-  .navbar-links.open {
-    transform: translateX(0);
+  .brand-text {
+    font-size: 1.12rem;
   }
-
-  .nav-link {
-    padding: 14px 16px;
-    font-size: 0.95rem;
-    border-radius: var(--radius-sm);
-  }
-
-  .btn-nav {
-    margin-left: 0;
-    margin-top: 12px;
-    justify-content: center;
-    padding: 13px 20px;
-  }
-
-  .brand-name {
-    font-size: 0.92rem;
-  }
-
-  .brand-tag {
-    font-size: 0.58rem;
-  }
-
-  .brand-logo {
-    width: 32px;
-    height: 32px;
+  .brand-mark {
+    font-size: 0.78rem;
+    padding: 0.34rem 0.5rem;
   }
 }
 </style>

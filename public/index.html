@@ -3,16 +3,28 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
     <meta name="description" content="Sukamaju Hub - Karang Taruna Kelurahan Cilodong. Generasi Muda Berkarya, Bersatu Membangun Sukamaju.">
     <meta name="keywords" content="Karang Taruna, Sukamaju, Cilodong, Pemuda, Kepemudaan, Organisasi">
     <meta name="author" content="Sukamaju Hub">
+    <meta name="theme-color" content="#14130f">
+    <meta name="color-scheme" content="dark light">
     <link rel="icon" href="<%= BASE_URL %>logo.png">
     <link rel="apple-touch-icon" href="<%= BASE_URL %>logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
     <title>Sukamaju Hub — Karang Taruna Kelurahan Cilodong</title>
+    <style>
+      html, body { background: #14130f; }
+      #app:empty::after {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background: #ffe600;
+        z-index: 1;
+      }
+    </style>
   </head>
   <body>
     <noscript>

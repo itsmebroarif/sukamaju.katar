@@ -1,28 +1,44 @@
 <template>
-  <section class="section programs-section">
+  <section class="section section--surface programs-section">
     <div class="container">
-      <div style="text-align: center;" v-reveal>
-        <span class="section-label red">{{ t('programs.label') }}</span>
+      <div class="section-head text-center" v-reveal>
+        <span class="section-label">{{ t('programs.label') }}</span>
+        <h2 class="section-title">{{ t('programs.title') }}</h2>
+        <p class="section-subtitle centered">{{ t('programs.subtitle') }}</p>
       </div>
-      <h2 class="section-title" v-reveal>{{ t('programs.title') }}</h2>
-      <p class="section-subtitle" v-reveal>{{ t('programs.subtitle') }}</p>
-      <div class="programs-grid">
-        <div v-for="(program, i) in programs" :key="i" class="program-card card card-hover" v-reveal :class="'reveal-delay-' + (i + 1)">
-          <div class="program-icon" :style="{ background: program.bg }">
-            <span v-html="program.icon"></span>
+
+      <div class="bento programs-bento">
+        <article
+          v-for="(program, i) in programs"
+          :key="i"
+          class="card card-hover bento-card program-card"
+          :class="'prog-' + (i + 1)"
+          v-reveal="i + 1"
+        >
+          <div class="program-top">
+            <span class="bento-num">{{ String(i + 1).padStart(2, '0') }} / PROGRAM</span>
+            <span class="chip" :class="program.chip">{{ program.tag }}</span>
           </div>
+          <div class="program-icon" :style="{ background: program.bg, color: program.color }" v-html="program.icon"></div>
           <h3>{{ program.title }}</h3>
           <p>{{ program.description }}</p>
           <div class="program-meta">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
             {{ program.schedule }}
           </div>
-        </div>
+        </article>
       </div>
-      <div style="text-align: center; margin-top: 40px;" v-reveal>
+
+      <div class="text-center programs-cta" v-reveal>
         <router-link to="/kegiatan" class="btn btn-outline">
           {{ t('programs.cta') }}
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
         </router-link>
       </div>
     </div>
@@ -41,10 +57,46 @@ export default {
   data() {
     return {
       programs: [
-        { title: 'Jumat Bersih', description: 'Gotong royong membersihkan lingkungan, fasilitas umum, taman, dan tempat ibadah bersama masyarakat.', schedule: 'Minggu pertama setiap bulan', bg: 'rgba(220,38,38,0.08)', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>' },
-        { title: 'Sukamaju Berbagi', description: 'Bakti sosial berupa santunan, pembagian sembako, donor darah, dan bantuan kepada warga yang membutuhkan.', schedule: 'Menyesuaikan agenda sosial', bg: 'rgba(234,179,8,0.1)', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EAB308" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>' },
-        { title: 'Pelatihan Pemuda Digital', description: 'Pelatihan desain grafis, pemrograman, literasi digital, content creator, dan kewirausahaan berbasis teknologi.', schedule: 'Setiap Triwulan', bg: 'rgba(37,99,235,0.08)', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>' },
-        { title: 'Festival Pemuda Sukamaju', description: 'Festival tahunan dengan lomba olahraga, pentas seni, bazar UMKM, dan hiburan masyarakat.', schedule: 'Setiap Tahun', bg: 'rgba(22,163,74,0.08)', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' }
+        {
+          title: 'Jumat Bersih',
+          tag: 'Rutin',
+          chip: 'chip--red',
+          description: 'Gotong royong membersihkan lingkungan, fasilitas umum, taman, dan tempat ibadah bersama masyarakat.',
+          schedule: 'Minggu pertama setiap bulan',
+          bg: 'rgba(218, 56, 43, 0.16)',
+          color: '#ff7a6e',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>'
+        },
+        {
+          title: 'Sukamaju Berbagi',
+          tag: 'Sosial',
+          chip: 'chip--acid',
+          description: 'Bakti sosial berupa santunan, pembagian sembako, donor darah, dan bantuan kepada warga yang membutuhkan.',
+          schedule: 'Menyesuaikan agenda sosial',
+          bg: 'rgba(255, 230, 0, 0.14)',
+          color: '#d4be00',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>'
+        },
+        {
+          title: 'Pelatihan Pemuda Digital',
+          tag: 'Pelatihan',
+          chip: 'chip--blue',
+          description: 'Pelatihan desain grafis, pemrograman, literasi digital, content creator, dan kewirausahaan berbasis teknologi.',
+          schedule: 'Setiap Triwulan',
+          bg: 'rgba(38, 79, 143, 0.24)',
+          color: '#78a6ea',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>'
+        },
+        {
+          title: 'Festival Pemuda Sukamaju',
+          tag: 'Tahunan',
+          chip: 'chip--green',
+          description: 'Festival tahunan dengan lomba olahraga, pentas seni, bazar UMKM, dan hiburan masyarakat.',
+          schedule: 'Setiap Tahun',
+          bg: 'rgba(34, 184, 89, 0.16)',
+          color: '#4ade80',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+        }
       ]
     }
   }
@@ -52,53 +104,86 @@ export default {
 </script>
 
 <style scoped>
-.programs-section {
-  background: var(--bg-card);
-}
-
-.programs-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-
 .program-card {
-  padding: 32px;
+  gap: 0.6rem;
+}
+
+.program-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
 }
 
 .program-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: var(--radius);
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 18px;
+  margin-bottom: 0.2rem;
 }
 
 .program-card h3 {
-  font-size: 1.1rem;
-  margin-bottom: 10px;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
   font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-transform: none;
 }
 
 .program-card p {
-  color: var(--text-secondary);
-  line-height: 1.7;
-  margin-bottom: 14px;
-  font-size: 0.92rem;
+  color: var(--text-2);
+  font-size: 0.86rem;
+  line-height: 1.65;
 }
 
 .program-meta {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  font-weight: 500;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-3);
 }
 
-@media (max-width: 768px) {
-  .programs-grid { grid-template-columns: 1fr; }
+.programs-cta {
+  margin-top: 1.75rem;
+}
+
+/* Bento spans */
+.prog-1 { grid-column: 1 / -1; }
+.prog-2 { grid-column: span 1; }
+.prog-3 { grid-column: span 1; }
+.prog-4 { grid-column: 1 / -1; }
+
+@media (min-width: 640px) {
+  .prog-1 { grid-column: span 3; }
+  .prog-2 { grid-column: span 3; }
+  .prog-3 { grid-column: span 3; }
+  .prog-4 { grid-column: span 3; }
+}
+
+@media (min-width: 960px) {
+  .bento.programs-bento {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .prog-1 { grid-column: span 7; }
+  .prog-2 { grid-column: span 5; }
+  .prog-3 { grid-column: span 5; }
+  .prog-4 { grid-column: span 7; }
+  .prog-1 h3,
+  .prog-4 h3 {
+    font-size: 1.25rem;
+  }
 }
 </style>

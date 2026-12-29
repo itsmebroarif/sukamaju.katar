@@ -1,8 +1,8 @@
 <template>
   <transition name="fade">
-    <button v-if="show" class="back-to-top" @click="scrollToTop" title="Kembali ke atas">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="18 15 12 9 6 15"/>
+    <button v-if="show" type="button" class="back-to-top" aria-label="Kembali ke atas" title="Kembali ke atas" @click="scrollToTop">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15" />
       </svg>
     </button>
   </transition>
@@ -23,7 +23,7 @@ export default {
     }
   },
   mounted() {
-    window.addEventListener('scroll', this.handleScroll)
+    window.addEventListener('scroll', this.handleScroll, { passive: true })
   },
   unmounted() {
     window.removeEventListener('scroll', this.handleScroll)
@@ -34,32 +34,49 @@ export default {
 <style scoped>
 .back-to-top {
   position: fixed;
-  bottom: 32px;
-  right: 32px;
-  width: 48px;
-  height: 48px;
-  border-radius: var(--radius-full);
-  background: var(--primary);
-  color: var(--white);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4);
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-2);
   z-index: 900;
   transition: var(--transition);
 }
 
 .back-to-top:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.5);
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-color: transparent;
+  transform: translateY(-2px);
 }
 
-.fade-enter-active, .fade-leave-active {
-  transition: opacity 0.3s, transform 0.3s;
+[data-theme='light'] .back-to-top:hover {
+  background: var(--ink);
+  color: var(--acid);
 }
 
-.fade-enter-from, .fade-leave-to {
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.25s, transform 0.25s var(--ease);
+}
+.fade-enter-from,
+.fade-leave-to {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(8px);
+}
+
+@media (min-width: 900px) {
+  .back-to-top {
+    right: 24px;
+    bottom: 24px;
+    width: 48px;
+    height: 48px;
+  }
 }
 </style>

@@ -1,68 +1,57 @@
 <template>
   <section class="section about-section">
     <div class="container">
-      <div class="about-grid">
-        <div class="about-left" v-reveal>
-          <span class="section-label yellow">{{ t('about.label') }}</span>
+      <div class="bento about-bento">
+        <div class="card about-main" v-reveal>
+          <span class="section-label">{{ t('about.label') }}</span>
           <h2 class="about-title">{{ t('about.title') }}</h2>
-          <p class="about-text">
-            {{ t('about.description1') }}
-          </p>
-          <p class="about-text">
-            {{ t('about.description2') }}
-          </p>
-          <div class="about-checks">
-            <div class="check-item">
-              <div class="check-icon">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-              </div>
-              <span>{{ t('about.checks.social') }}</span>
-            </div>
-            <div class="check-item">
-              <div class="check-icon">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-              </div>
-              <span>{{ t('about.checks.entrepreneurship') }}</span>
-            </div>
-            <div class="check-item">
-              <div class="check-icon">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-              </div>
-              <span>{{ t('about.checks.digital') }}</span>
-            </div>
-          </div>
-          <router-link to="/tentang" class="btn btn-primary" style="margin-top: 28px;">
+          <p class="about-text">{{ t('about.description1') }}</p>
+          <p class="about-text">{{ t('about.description2') }}</p>
+          <ul class="about-checks">
+            <li v-for="(key, i) in checkKeys" :key="key">
+              <span class="check-icon">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+              {{ t('about.checks.' + key) }}
+            </li>
+          </ul>
+          <router-link to="/tentang" class="btn btn-primary about-cta">
             {{ t('about.cta') }}
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
           </router-link>
         </div>
-        <div class="about-right reveal-delay-2" v-reveal>
-          <div class="about-cards">
-            <div class="mini-card mc-1">
-              <div class="mc-icon" style="background: rgba(220,38,38,0.08); color: var(--primary);">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-              </div>
-              <div><strong>50+</strong><span>{{ t('about.stats.members') }}</span></div>
-            </div>
-            <div class="mini-card mc-2">
-              <div class="mc-icon" style="background: rgba(234,179,8,0.1); color: var(--secondary-dark);">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-              </div>
-              <div><strong>20+</strong><span>{{ t('about.stats.programs') }}</span></div>
-            </div>
-            <div class="mini-card mc-3">
-              <div class="mc-icon" style="background: rgba(37,99,235,0.08); color: var(--accent);">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-              </div>
-              <div><strong>15+</strong><span>{{ t('about.stats.collaborations') }}</span></div>
-            </div>
-            <div class="mini-card mc-4">
-              <div class="mc-icon" style="background: rgba(22,163,74,0.08); color: var(--success);">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-              </div>
-              <div><strong>500+</strong><span>{{ t('about.stats.hours') }}</span></div>
-            </div>
+
+        <div class="card card--accent about-side" v-reveal="1">
+          <span class="bento-num">EST. 2026 · CILODONG</span>
+          <div class="about-side-year">2026</div>
+          <div class="about-side-body">
+            <h3>Tempat Pemuda Bertumbuh</h3>
+            <p>Kolaborasi, gotong royong, dan karya nyata untuk Kelurahan Cilodong.</p>
           </div>
+          <div class="about-side-motto">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5" />
+              <path d="M2 12l10 5 10-5" />
+            </svg>
+            Together We Grow, Together We Inspire.
+          </div>
+        </div>
+
+        <div
+          v-for="(stat, i) in stats"
+          :key="stat.key"
+          class="card about-stat"
+          v-reveal="i + 1"
+        >
+          <span class="about-stat-icon" :style="{ background: stat.bg, color: stat.color }" v-html="stat.icon"></span>
+          <strong>{{ stat.value }}</strong>
+          <span class="about-stat-label">{{ t('about.stats.' + stat.key) }}</span>
         </div>
       </div>
     </div>
@@ -77,110 +66,208 @@ export default {
   setup() {
     const { t } = useI18n()
     return { t }
+  },
+  data() {
+    return {
+      checkKeys: ['social', 'entrepreneurship', 'digital'],
+      stats: [
+        {
+          value: '50+',
+          key: 'members',
+          bg: 'rgba(218, 56, 43, 0.16)',
+          color: '#ff7a6e',
+          icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>'
+        },
+        {
+          value: '20+',
+          key: 'programs',
+          bg: 'rgba(255, 230, 0, 0.14)',
+          color: '#d4be00',
+          icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'
+        },
+        {
+          value: '15+',
+          key: 'collaborations',
+          bg: 'rgba(38, 79, 143, 0.22)',
+          color: '#78a6ea',
+          icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>'
+        },
+        {
+          value: '500+',
+          key: 'hours',
+          bg: 'rgba(34, 184, 89, 0.16)',
+          color: '#4ade80',
+          icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>'
+        }
+      ]
+    }
   }
 }
 </script>
 
 <style scoped>
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 56px;
-  align-items: center;
+.about-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
 }
 
 .about-title {
-  font-size: 2rem;
-  margin: 14px 0;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.9rem, 5.5vw, 3rem);
+  line-height: 0.96;
 }
 
 .about-text {
-  color: var(--text-secondary);
+  color: var(--text-2);
   line-height: 1.75;
-  margin-bottom: 12px;
-  font-size: 0.95rem;
-}
-
-.about-checks {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.check-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 500;
   font-size: 0.92rem;
 }
 
-.check-icon {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: rgba(220,38,38,0.08);
-  color: var(--primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.about-cards {
+.about-checks {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  gap: 0.55rem;
+  margin-top: 0.35rem;
+  width: 100%;
 }
 
-.mini-card {
-  background: var(--bg-card);
-  border-radius: var(--radius);
-  padding: 20px;
+.about-checks li {
   display: flex;
   align-items: center;
-  gap: 14px;
-  border: 1px solid var(--border-light);
-  box-shadow: var(--shadow-sm);
-  transition: var(--transition);
+  gap: 0.6rem;
+  font-weight: 500;
+  font-size: 0.88rem;
+  color: var(--text);
 }
 
-.mini-card:hover {
-  box-shadow: var(--shadow);
-  transform: translateY(-1px);
-}
-
-.mc-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-sm);
-  display: flex;
+.check-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 
-.mini-card strong {
+[data-theme='light'] .check-icon {
+  background: var(--ink);
+  color: var(--acid);
+}
+
+.about-cta {
+  margin-top: 0.65rem;
+}
+
+.about-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  overflow: hidden;
+}
+
+.about-side-year {
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 13vw, 5.4rem);
+  line-height: 0.82;
+  letter-spacing: 0.01em;
+  margin-top: 0.25rem;
+}
+
+.about-side-body h3 {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.25rem;
+  line-height: 1.3;
+}
+
+.about-side-body p {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: rgba(20, 19, 15, 0.74);
+}
+
+.about-side-motto {
+  margin-top: auto;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(20, 19, 15, 0.2);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+}
+
+.about-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.95rem;
+}
+
+.about-stat-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.2rem;
+}
+
+.about-stat strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  line-height: 0.9;
+  color: var(--text);
   display: block;
-  font-family: var(--font-heading);
-  font-size: 1.25rem;
-  font-weight: 800;
 }
 
-.mini-card span {
-  font-size: 0.78rem;
-  color: var(--text-secondary);
+.about-stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-3);
 }
 
-@media (max-width: 768px) {
-  .about-grid { grid-template-columns: 1fr; gap: 40px; }
-  .about-right { order: -1; }
-  .about-cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+/* Bentuk bento */
+.about-main,
+.about-side {
+  grid-column: 1 / -1;
+}
+.about-stat {
+  grid-column: span 1;
 }
 
-@media (max-width: 480px) {
-  .about-cards { grid-template-columns: 1fr; }
+@media (min-width: 640px) {
+  .about-stat {
+    grid-column: span 3;
+  }
+}
+
+@media (min-width: 960px) {
+  .bento.about-bento {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .about-main {
+    grid-column: span 7;
+  }
+  .about-side {
+    grid-column: span 5;
+  }
+  .about-stat {
+    grid-column: span 3;
+  }
 }
 </style>
