@@ -44,7 +44,7 @@
             <img src="/logo.png" alt="Logo Sukamaju Hub" class="hero-profile-logo" />
             <div>
               <h2>Sukamaju Hub</h2>
-              <p>Karang Taruna Kelurahan Cilodong — wadah pemuda berkarya, bersatu membangun lingkungan.</p>
+              <p>Karang Taruna Kelurahan Sukamaju — wadah pemuda berkarya, bersatu membangun lingkungan.</p>
             </div>
           </div>
         </div>

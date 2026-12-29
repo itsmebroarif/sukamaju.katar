@@ -15,7 +15,7 @@
       <div class="splash-title">
         <span class="splash-line"><span>SUKAMAJU</span></span>
         <span class="splash-line splash-line--outline"><span>HUB</span></span>
-        <span class="splash-sub">KARANG TARUNA KELURAHAN CILODONG</span>
+        <span class="splash-sub">KARANG TARUNA KELURAHAN SUKAMAJU</span>
       </div>
       <div class="splash-stage">
         <img src="/logo.png" alt="" class="splash-logo" />
